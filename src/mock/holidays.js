@@ -1,0 +1,68 @@
+
+export const MOCK_HOLIDAYS = [
+  {
+    holiday_id: 1,
+    sr_no: 1,
+    name: 'Deepawali',
+    start_date: '08-11-2026',
+    end_date: '09-11-2026',
+    description:
+      'Diwali, also called Deepavali, is the Hindu festival of lights.',
+  },
+  {
+    holiday_id: 2,
+    sr_no: 2,
+    name: 'Dussehra',
+    start_date: '20-10-2026',
+    end_date: '20-10-2026',
+    description: 'Dussehra marks the triumph of good over evil.',
+  },
+  {
+    holiday_id: 3,
+    sr_no: 3,
+    name: 'Raksha Bandhan',
+    start_date: '28-08-2026',
+    end_date: '28-08-2026',
+    description: 'Raksha Bandhan celebrates the bond between brothers and sisters.',
+  },
+  {
+    holiday_id: 4,
+    sr_no: 4,
+    name: 'Independence Day',
+    start_date: '15-08-2026',
+    end_date: '15-08-2026',
+    description: 'India celebrates Independence Day on 15 August.',
+  },
+  {
+    holiday_id: 5,
+    sr_no: 5,
+    name: 'Eid-ul-Fitr',
+    start_date: '21-03-2026',
+    end_date: '21-03-2026',
+    description: 'Eid al-Fitr marks the end of Ramadan.',
+  },
+  {
+    holiday_id: 6,
+    sr_no: 6,
+    name: 'HOLI',
+    start_date: '04-03-2026',
+    end_date: '05-03-2026',
+    description: 'Holi celebrates the arrival of spring, love, and fertility.',
+  },
+  {
+    holiday_id: 7,
+    sr_no: 7,
+    name: 'Republic Day',
+    start_date: '26-01-2026',
+    end_date: '26-01-2026',
+    description: 'Republic Day is celebrated annually on 26 January.',
+  },
+  {
+    holiday_id: 8,
+    sr_no: 8,
+    name: 'New Year',
+    start_date: '01-01-2026',
+    end_date: '01-01-2026',
+    description: 'Happy New Year!',
+  },
+]

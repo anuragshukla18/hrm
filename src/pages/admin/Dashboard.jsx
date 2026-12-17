@@ -6,6 +6,10 @@ import {
   UserMinus,
   Clock,
   ArrowUpRight,
+  UserPlus,
+  ClipboardCheck,
+  CalendarCheck,
+  FileText,
 } from 'lucide-react'
 
 import {
@@ -66,6 +70,42 @@ const attendanceData = [
   { name: 'Present', value: 185, color: '#16A34A' },
   { name: 'Late', value: 28, color: '#F59E0B' },
   { name: 'Absent', value: 29, color: '#EF4444' },
+]
+
+// Demo recent activity data
+const recentActivities = [
+  {
+    id: 1,
+    title: 'New employee added',
+    description: 'Rahul Sharma was added to the employee list.',
+    time: '10 minutes ago',
+    icon: UserPlus,
+    color: 'bg-blue-100 text-blue-600',
+  },
+  {
+    id: 2,
+    title: 'Leave request submitted',
+    description: 'Priya Verma submitted a leave request.',
+    time: '30 minutes ago',
+    icon: CalendarCheck,
+    color: 'bg-orange-100 text-orange-600',
+  },
+  {
+    id: 3,
+    title: 'Attendance updated',
+    description: 'Employee attendance record was updated.',
+    time: '1 hour ago',
+    icon: ClipboardCheck,
+    color: 'bg-green-100 text-green-600',
+  },
+  {
+    id: 4,
+    title: 'Daily work report submitted',
+    description: 'A daily work report was submitted.',
+    time: '2 hours ago',
+    icon: FileText,
+    color: 'bg-purple-100 text-purple-600',
+  },
 ]
 
 function Dashboard() {
@@ -138,7 +178,10 @@ function Dashboard() {
               </p>
             </div>
 
-            <button className="text-blue-600 text-sm flex items-center gap-1">
+            <button
+              type="button"
+              className="text-blue-600 text-sm flex items-center gap-1"
+            >
               View Details
               <ArrowUpRight size={16} />
             </button>
@@ -235,23 +278,68 @@ function Dashboard() {
       {/* Recent Activity */}
       <div className="bg-white p-5 rounded-2xl border border-slate-100 shadow-sm">
 
-        <div className="flex items-center gap-2 mb-5">
-          <Clock size={20} className="text-blue-600" />
+        <div className="flex flex-col sm:flex-row sm:items-center sm:justify-between gap-2 mb-6">
 
-          <h2 className="font-semibold text-slate-800">
-            Recent Activity
-          </h2>
+          <div className="flex items-center gap-2">
+            <Clock size={20} className="text-blue-600" />
+
+            <h2 className="font-semibold text-slate-800">
+              Recent Activity
+            </h2>
+          </div>
+
+          <span className="text-xs text-slate-400">
+            Sample demo activities
+          </span>
+
         </div>
 
-        <div className="text-center py-8">
-          <Clock
-            size={35}
-            className="mx-auto text-slate-300"
-          />
+        <div className="space-y-5">
 
-          <p className="text-sm text-slate-500 mt-3">
-            No recent activity available.
-          </p>
+          {recentActivities.map((activity, index) => {
+            const Icon = activity.icon
+
+            return (
+              <div
+                key={activity.id}
+                className="flex items-start gap-4"
+              >
+
+                {/* Activity Icon */}
+                <div className={`
+                  w-10 h-10 shrink-0 rounded-xl
+                  flex items-center justify-center
+                  ${activity.color}
+                `}>
+                  <Icon size={19} />
+                </div>
+
+                {/* Activity Details */}
+                <div className="flex-1 min-w-0">
+
+                  <h3 className="text-sm font-semibold text-slate-800">
+                    {activity.title}
+                  </h3>
+
+                  <p className="text-sm text-slate-500 mt-1">
+                    {activity.description}
+                  </p>
+
+                  <p className="text-xs text-slate-400 mt-2">
+                    {activity.time}
+                  </p>
+
+                </div>
+
+                {/* Activity Indicator */}
+                {index === 0 && (
+                  <span className="w-2 h-2 rounded-full bg-blue-500 mt-2 shrink-0" />
+                )}
+
+              </div>
+            )
+          })}
+
         </div>
 
       </div>

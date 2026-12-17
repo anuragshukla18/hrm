@@ -1,14 +1,44 @@
+
+import { useState } from 'react'
+import { useNavigate } from 'react-router-dom'
+
 import {
   Search,
   Bell,
   Menu,
   ChevronDown,
+  LogOut,
+  User,
 } from 'lucide-react'
+
+import { useAuth } from '../../context/AuthContext'
 
 function Topbar({
   onMobileMenuClick,
   onDesktopMenuClick,
 }) {
+  const navigate = useNavigate()
+
+  const { user, logout } = useAuth()
+
+  const [isProfileOpen, setIsProfileOpen] = useState(false)
+
+  // Get user's first name initial
+  const userInitial = user?.name
+    ? user.name.charAt(0).toUpperCase()
+    : 'A'
+
+  // Format role name
+  const userRole = user?.role
+    ? user.role.charAt(0).toUpperCase() + user.role.slice(1)
+    : 'Administrator'
+
+  // Logout function
+  const handleLogout = () => {
+    logout()
+    navigate('/login', { replace: true })
+  }
+
   return (
     <header className="
       h-20 shrink-0
@@ -56,7 +86,7 @@ function Topbar({
           </h2>
 
           <p className="text-xs text-slate-500">
-            Welcome back, Admin!
+            Welcome back, {user?.name || 'Admin'}!
           </p>
         </div>
 
@@ -105,35 +135,113 @@ function Topbar({
           "/>
         </button>
 
-        {/* Admin Profile */}
-        <button
-          type="button"
-          className="flex items-center gap-2"
-        >
-          <div className="
-            w-9 h-9 rounded-full
-            bg-blue-100
-            flex items-center justify-center
-            text-blue-700 font-semibold
-          ">
-            A
-          </div>
+        {/* Profile Dropdown */}
+        <div className="relative">
 
-          <div className="hidden md:block text-left">
-            <p className="text-sm font-semibold text-slate-800">
-              Admin
-            </p>
+          <button
+            type="button"
+            onClick={() => setIsProfileOpen((prev) => !prev)}
+            className="
+              flex items-center gap-2
+              rounded-lg p-1
+              hover:bg-slate-50
+              transition-colors
+            "
+            aria-expanded={isProfileOpen}
+            aria-label="Open profile menu"
+          >
 
-            <p className="text-xs text-slate-500">
-              Administrator
-            </p>
-          </div>
+            {/* User Avatar */}
+            <div className="
+              w-9 h-9 rounded-full
+              bg-blue-100
+              flex items-center justify-center
+              text-blue-700 font-semibold
+            ">
+              {userInitial}
+            </div>
 
-          <ChevronDown
-            size={16}
-            className="hidden md:block text-slate-500"
-          />
-        </button>
+            {/* User Details */}
+            <div className="hidden md:block text-left">
+              <p className="text-sm font-semibold text-slate-800">
+                {user?.name || 'Admin'}
+              </p>
+
+              <p className="text-xs text-slate-500">
+                {userRole}
+              </p>
+            </div>
+
+            <ChevronDown
+              size={16}
+              className={`
+                hidden md:block text-slate-500
+                transition-transform duration-200
+                ${isProfileOpen ? 'rotate-180' : ''}
+              `}
+            />
+
+          </button>
+
+          {/* Dropdown Menu */}
+          {isProfileOpen && (
+            <>
+              {/* Outside Click Overlay */}
+              <div
+                className="fixed inset-0 z-40"
+                onClick={() => setIsProfileOpen(false)}
+              />
+
+              <div className="
+                absolute right-0 top-full mt-3
+                w-60 bg-white
+                border border-slate-200
+                rounded-xl shadow-lg
+                py-2 z-50
+              ">
+
+                {/* Profile Information */}
+                <div className="px-4 py-3 border-b border-slate-100">
+
+                  <p className="text-sm font-semibold text-slate-800">
+                    {user?.name || 'Admin'}
+                  </p>
+
+                  <p className="text-xs text-slate-500 mt-1">
+                    {user?.userId || 'admin@hrm.demo'}
+                  </p>
+
+                  <div className="flex items-center gap-2 mt-2">
+                    <User size={14} className="text-blue-600" />
+
+                    <span className="text-xs text-slate-600">
+                      {userRole}
+                    </span>
+                  </div>
+
+                </div>
+
+                {/* Logout Button */}
+                <button
+                  type="button"
+                  onClick={handleLogout}
+                  className="
+                    w-full flex items-center gap-3
+                    px-4 py-3
+                    text-sm text-red-600
+                    hover:bg-red-50
+                    transition-colors
+                  "
+                >
+                  <LogOut size={17} />
+                  <span>Logout</span>
+                </button>
+
+              </div>
+            </>
+          )}
+
+        </div>
 
       </div>
 
