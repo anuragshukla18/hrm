@@ -296,7 +296,7 @@ function Employees() {
   const [successMessage, setSuccessMessage] = useState('')
 
   const [search, setSearch] = useState('')
-  const [statusFilter, setStatusFilter] = useState('all')
+const [statusFilter, setStatusFilter] = useState('active')
   const [currentPage, setCurrentPage] = useState(1)
 
   const [showAddForm, setShowAddForm] = useState(false)
@@ -609,7 +609,7 @@ function Employees() {
             onChange={handleStatusChange}
             className="w-full md:w-48 rounded-lg border border-slate-200 px-3 py-2.5 text-sm text-slate-700 outline-none focus:border-blue-500"
           >
-            <option value="all">All Statuses</option>
+        
             <option value="active">Active</option>
             <option value="inactive">Inactive</option>
           </select>

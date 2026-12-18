@@ -1,4 +1,3 @@
-
 import { useEffect, useState } from 'react'
 import { NavLink, useLocation, useNavigate } from 'react-router-dom'
 import {
@@ -50,7 +49,7 @@ const menuItems = [
     icon: Clock,
     path: '/admin/leaves',
     children: [
-     { name: 'Leave Request', path: '/admin/leave-requests' },
+      { name: 'Leave Request', path: '/admin/leave-requests' },
       { name: 'Movement', path: '/admin/leaves/movement' },
     ],
   },
@@ -165,7 +164,7 @@ function Sidebar({ isOpen, onClose, isCollapsed }) {
       </div>
 
       {/* Navigation */}
-      <nav className="flex-1 overflow-y-auto overflow-x-hidden p-3 space-y-2">
+      <nav className="sidebar-scrollbar-hidden flex-1 overflow-y-auto overflow-x-hidden p-3 space-y-2">
         {menuItems.map((item) => {
           const Icon = item.icon
           const hasChildren = Boolean(item.children)

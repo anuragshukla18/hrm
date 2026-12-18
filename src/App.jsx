@@ -3,7 +3,7 @@ import { Routes, Route, Navigate } from 'react-router-dom'
 
 import Login from './pages/auth/Login'
 import ProtectedRoute from './components/common/ProtectedRoute'
-
+import ProjectDetails from './pages/admin/ProjectDetails'
 import AdminLayout from './layouts/AdminLayout'
 import Dashboard from './pages/admin/Dashboard'
 import Projects from './pages/admin/Projects'
@@ -52,6 +52,7 @@ function App() {
 
           <Route path="dashboard" element={<Dashboard />} />
           <Route path="projects" element={<Projects />} />
+          <Route path="projects/:projectId" element={<ProjectDetails />} />
           <Route path="work-reports" element={<DailyWorkReport />} />
 
           {/* Employee Management */}
